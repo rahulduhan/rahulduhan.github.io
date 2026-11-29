@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beyond &amp; Activity · Rahul</title>
+<meta name="description" content="Personal technology and media interests of Rahul: Linux, systems programming, film and music logs.">
+<meta name="robots" content="noindex">
+<script>
+/* Apply saved theme before paint to avoid a flash */
+(function () {
+  try {
+    var t = localStorage.getItem("theme");
+    if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+})();
+</script>
+<style>
+:root {
+  --bg: #111214;
+  --surface: #181a1d;
+  --border: #282b30;
+  --text-primary: #eceef2;
+  --text-secondary: #9ca3af;
+  --accent: #60a5fa;
+  --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --serif: Charter, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
+  --bg: #fafaf9;
+  --surface: #f1f1ef;
+  --border: #dcdcd8;
+  --text-primary: #1a1c1f;
+  --text-secondary: #5b616b;
+  --accent: #1d5fc4;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--serif);
+  font-size: 17px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+.container { max-width: 780px; margin: 0 auto; padding: 0 24px; }
+
+/* Top navigation */
+.topbar { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--border); font-family: var(--sans); }
+.skip { position: absolute; left: -9999px; top: 8px; background: var(--surface); color: var(--text-primary); padding: 8px 14px; border: 1px solid var(--border); font-family: var(--sans); font-size: 14px; z-index: 10; }
+.skip:focus { left: 12px; }
+.topbar .container { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.page-title, .back { padding: 16px 0; font-size: 14px; letter-spacing: 0.02em; }
+.page-title { color: var(--text-primary); }
+.back { color: var(--text-secondary); }
+.back:hover { color: var(--text-primary); text-decoration: none; }
+.quiet { color: var(--text-secondary); }
+.quiet:hover { color: var(--text-primary); }
+.theme-toggle {
+  appearance: none; background: none; border: 1px solid var(--border); color: var(--text-secondary);
+  font: inherit; font-size: 13px; padding: 5px 12px; border-radius: 4px; cursor: pointer; white-space: nowrap;
+}
+.theme-toggle:hover { color: var(--text-primary); border-color: var(--text-secondary); }
+
+/* Header */
+header.masthead { padding: 56px 0 36px; border-bottom: 1px solid var(--border); }
+h1 { margin: 0; font-size: 2.6rem; font-weight: 500; letter-spacing: -0.01em; line-height: 1.15; }
+.subtitle { margin: 8px 0 0; color: var(--text-secondary); font-size: 1.05rem; }
+.location { margin: 14px 0 0; color: var(--text-secondary); font-size: 0.92rem; }
+.location span + span { margin-left: 16px; padding-left: 16px; border-left: 1px solid var(--border); }
+.bio { margin: 22px 0 0; max-width: 64ch; }
+.links { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: max-content 1fr; gap: 6px 24px; font-size: 0.95rem; }
+.links li { display: contents; }
+.links b { font-family: var(--sans); font-weight: 500; font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-secondary); align-self: center; }
+.links a { overflow-wrap: anywhere; }
+
+/* Sections */
+main { padding-bottom: 64px; }
+section { padding-top: 40px; }
+h2 {
+  margin: 0 0 20px; padding-bottom: 10px; border-bottom: 1px solid var(--border);
+  font-family: var(--sans); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-secondary);
+}
+.interest { margin: 0 0 16px; }
+.interest strong { display: block; font-weight: 600; }
+.interest span { color: var(--text-secondary); }
+
+.placeholder {
+  background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 2px;
+  padding: 18px 20px; color: var(--text-secondary); font-style: italic; margin: 0;
+}
+
+.entry { display: grid; grid-template-columns: 7.5rem 1fr; gap: 4px 24px; padding: 14px 0; border-bottom: 1px solid var(--border); }
+.entry:last-child { border-bottom: 0; }
+.date { font-family: var(--sans); font-variant-numeric: tabular-nums; color: var(--text-secondary); font-size: 0.92rem; }
+.entry h3 { margin: 0; font-size: 1rem; font-weight: 600; }
+.entry p { margin: 2px 0 0; color: var(--text-secondary); font-size: 0.95rem; }
+.entry .meta { font-variant-numeric: tabular-nums; }
+
+.pills { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.pills li {
+  font-family: var(--mono); font-size: 0.85rem; padding: 4px 12px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 3px;
+}
+
+/* Cards */
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 2px; padding: 22px 24px; }
+.card h3 { margin: 0 0 8px; font-size: 1.05rem; font-weight: 600; }
+.card p { margin: 0 0 14px; color: var(--text-secondary); font-size: 0.95rem; }
+.card a.out { font-size: 0.92rem; font-family: var(--mono); word-break: break-all; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.widget-slot { margin-top: 14px; }
+
+footer { font-family: var(--sans); border-top: 1px solid var(--border); padding: 24px 0 40px; color: var(--text-secondary); font-size: 0.85rem; }
+footer .container { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+
+@media (max-width: 620px) {
+  h1 { font-size: 2rem; }
+  header.masthead { padding-top: 40px; }
+  .entry { grid-template-columns: 1fr; }
+  .grid { grid-template-columns: 1fr; }
+  .location span { display: block; }
+  .location span + span { margin: 2px 0 0; padding: 0; border: 0; }
+}
+@media print {
+  :root, :root[data-theme="dark"] { --bg: #fff; --surface: #f4f4f4; --border: #ccc; --text-primary: #000; --text-secondary: #444; --accent: #000; }
+  .topbar, .skip { display: none; }
+  body { font-size: 11pt; }
+  a { color: #000; }
+  .entry, .card, .placeholder { break-inside: avoid; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="topbar" aria-label="Primary">
+  <div class="container">
+    <a class="back" href="index.html">&larr; Curriculum Vitae</a>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light mode">Light mode</button>
+  </div>
+</nav>
+
+<header class="masthead">
+  <div class="container">
+    <h1>Rahul</h1>
+    <p class="subtitle">MSc Scholar in Agronomy · Rani Lakshmi Bai Central Agricultural University (RLBCAU), Jhansi</p>
+    <p class="location"><span>Current: Jhansi, Uttar Pradesh</span><span>Permanent: Hisar, Haryana</span></p>
+    <p class="bio">Postgraduate scholar specializing in Agronomy with academic interests in nutrient management, crop modeling, and soil fertility. Committed to evidence-based agricultural research alongside systems programming and Linux workflows.</p>
+    <ul class="links">
+      <li><b>Email</b><a href="mailto:rahulduhan9876@gmail.com">rahulduhan9876@gmail.com</a></li>
+      <li><b>LinkedIn</b><a href="https://www.linkedin.com/in/rahul-duhan/" target="_blank" rel="noopener noreferrer">rahul-duhan</a></li>
+      <li><b>ORCID</b><a href="https://orcid.org/0009-0005-5800-6776" target="_blank" rel="noopener noreferrer">0009-0005-5800-6776</a></li>
+      <li><b>GitHub</b><a href="https://github.com/rahulduhan" target="_blank" rel="noopener noreferrer">rahulduhan</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="main">
+  <div class="container">
+
+    <!-- ===== BEYOND & ACTIVITY ===== -->
+    <section aria-labelledby="h-linux">
+      <h2 id="h-linux">Linux Environment &amp; Dotfiles</h2>
+      <div class="card">
+        <h3>Systems &amp; configuration</h3>
+        <p>Custom Linux environment configurations, shell scripts, and systems programming practice in C and Python.</p>
+        <a class="out" href="https://github.com/rahulduhan" target="_blank" rel="noopener noreferrer">github.com/rahulduhan</a>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-media">
+      <h2 id="h-media">Media &amp; Scrobbling Logs</h2>
+      <div class="grid">
+
+        <!-- Trakt.tv card. To add a live widget, fill #trakt-widget using the Trakt API
+             (https://api.trakt.tv/users/rahulduhan/history) with your client ID. -->
+        <div class="card">
+          <h3>Trakt.tv</h3>
+          <p>Watch history, films, series, and ratings.</p>
+          <a class="out" href="https://trakt.tv/users/rahulduhan" target="_blank" rel="noopener noreferrer">trakt.tv/users/rahulduhan</a>
+          <div class="widget-slot" id="trakt-widget"></div>
+        </div>
+
+        <!-- Last.fm card. To add a live widget, fill #lastfm-widget using the Last.fm API
+             (method=user.getrecenttracks&user=RahulDuhan) with your API key. -->
+        <div class="card">
+          <h3>Last.fm</h3>
+          <p>Music scrobbling history and top artists.</p>
+          <a class="out" href="https://www.last.fm/user/RahulDuhan" target="_blank" rel="noopener noreferrer">last.fm/user/RahulDuhan</a>
+          <div class="widget-slot" id="lastfm-widget"></div>
+        </div>
+
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    <span>© 2026 Rahul</span>
+    <span>Academic Portfolio · Jhansi, India</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+
+  /* ---- Theme toggle (persisted) ---- */
+  var toggle = document.getElementById("themeToggle");
+  function syncToggle() {
+    var dark = root.getAttribute("data-theme") === "dark";
+    toggle.textContent = dark ? "Light mode" : "Dark mode";
+    toggle.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+  }
+  toggle.addEventListener("click", function () {
+    var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("theme", next); } catch (e) {}
+    syncToggle();
+  });
+  syncToggle();
+})();
+</script>
+</body>
+</html>
