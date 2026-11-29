@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rahul · Academic Portfolio</title>
-<meta name="description" content="MSc Scholar in Agronomy at RLBCAU, Jhansi. Research interests: nutrient management, crop modeling, soil fertility.">
+<title>Rahul | MSc Scholar in Agronomy (ICAR-PGS Fellow)</title>
+<meta name="description" content="Academic Curriculum Vitae and research portfolio of Rahul, MSc Scholar in Agronomy at Rani Lakshmi Bai Central Agricultural University (RLBCAU), Jhansi.">
 <meta name="author" content="Rahul">
 <meta property="og:type" content="profile">
-<meta property="og:title" content="Rahul · Academic Portfolio">
-<meta property="og:description" content="MSc Scholar in Agronomy at RLBCAU, Jhansi. Nutrient management, crop modeling, soil fertility.">
+<meta property="og:title" content="Rahul | MSc Scholar in Agronomy (ICAR-PGS Fellow)">
+<meta property="og:description" content="Academic Curriculum Vitae and research portfolio of Rahul, MSc Scholar in Agronomy at RLBCAU, Jhansi.">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -19,7 +19,8 @@
   "affiliation": { "@type": "CollegeOrUniversity", "name": "Rani Lakshmi Bai Central Agricultural University" },
   "alumniOf": { "@type": "CollegeOrUniversity", "name": "Lovely Professional University" },
   "homeLocation": { "@type": "Place", "name": "Hisar, Haryana, India" },
-  "knowsAbout": ["Agronomy", "Nutrient management", "Crop modeling", "Soil fertility"],
+  "knowsAbout": ["Agronomy", "Hydroponics"],
+  "award": ["ICAR Post-Graduate Scholarship (ICAR-PGS), 2026", "ICAR AIEEA-PG All India Rank 50"],
   "sameAs": [
     "https://www.linkedin.com/in/rahul-duhan/",
     "https://orcid.org/0009-0005-5800-6776",
@@ -117,7 +118,7 @@ h2 {
 
 .placeholder {
   background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 2px;
-  padding: 18px 20px; color: var(--text-secondary); font-style: italic; margin: 0;
+  padding: 18px 20px; color: var(--text-secondary); font-style: italic; margin: 16px 0 0;
 }
 
 .entry { display: grid; grid-template-columns: 7.5rem 1fr; gap: 4px 24px; padding: 14px 0; border-bottom: 1px solid var(--border); }
@@ -125,7 +126,8 @@ h2 {
 .date { font-family: var(--sans); font-variant-numeric: tabular-nums; color: var(--text-secondary); font-size: 0.92rem; }
 .entry h3 { margin: 0; font-size: 1rem; font-weight: 600; }
 .entry p { margin: 2px 0 0; color: var(--text-secondary); font-size: 0.95rem; }
-.entry .meta { font-variant-numeric: tabular-nums; }
+.entry strong { color: var(--text-primary); font-weight: 600; }
+.entry .meta { font-variant-numeric: tabular-nums; font-family: var(--sans); font-size: 0.85rem; margin-top: 6px; }
 
 .pills { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .pills li {
@@ -152,6 +154,13 @@ footer .container { display: flex; justify-content: space-between; flex-wrap: wr
   .location span { display: block; }
   .location span + span { margin: 2px 0 0; padding: 0; border: 0; }
 }
+.top-actions { display: flex; gap: 8px; align-items: center; }
+.bullets { list-style: none; margin: 0; padding: 0; }
+.bullets li { position: relative; padding-left: 1.1rem; margin: 0 0 0.55rem; color: var(--text-secondary); font-size: 0.97rem; }
+.bullets li:last-child { margin-bottom: 0; }
+.bullets li::before { content: "\2022"; position: absolute; left: 0; color: var(--accent); }
+.bullets strong { color: var(--text-primary); font-weight: 600; }
+.entry .bullets { margin-top: 8px; }
 @media print {
   :root, :root[data-theme="dark"] { --bg: #fff; --surface: #f4f4f4; --border: #ccc; --text-primary: #000; --text-secondary: #444; --accent: #000; }
   .topbar, .skip { display: none; }
@@ -169,7 +178,10 @@ footer .container { display: flex; justify-content: space-between; flex-wrap: wr
 <nav class="topbar" aria-label="Primary">
   <div class="container">
     <span class="page-title">Curriculum Vitae</span>
-    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light mode">Light mode</button>
+    <div class="top-actions">
+      <button class="theme-toggle" type="button" onclick="window.print()" title="Save the CV as PDF">Save PDF</button>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light mode">Light mode</button>
+    </div>
   </div>
 </nav>
 
@@ -179,7 +191,7 @@ footer .container { display: flex; justify-content: space-between; flex-wrap: wr
     <h1>Rahul</h1>
     <p class="subtitle">MSc Scholar in Agronomy · Rani Lakshmi Bai Central Agricultural University (RLBCAU), Jhansi</p>
     <p class="location"><span>Current: Jhansi, Uttar Pradesh</span><span>Permanent: Hisar, Haryana</span></p>
-    <p class="bio">Postgraduate scholar specializing in Agronomy with academic interests in nutrient management, crop modeling, and soil fertility. Committed to evidence-based agricultural research alongside systems programming and Linux workflows.</p>
+    <p class="bio">Postgraduate scholar in Agronomy (ICAR-PGS Fellow) with foundational training in field crop systems, controlled-environment horticulture, and nutrient recycling. Aspiring agricultural scientist aiming toward doctoral research and the Agricultural Research Service (ARS) to advance sustainable agronomic management and quantitative crop production systems.</p>
     <ul class="links">
       <li><b>Email</b><a href="mailto:rahulduhan9876@gmail.com">rahulduhan9876@gmail.com</a></li>
       <li><b>LinkedIn</b><a href="https://www.linkedin.com/in/rahul-duhan/" target="_blank" rel="noopener noreferrer">rahul-duhan</a></li>
@@ -195,17 +207,28 @@ footer .container { display: flex; justify-content: space-between; flex-wrap: wr
     <!-- ===== CURRICULUM VITAE ===== -->
     <div>
 
-      <section aria-labelledby="h-research">
-        <h2 id="h-research">Research Interests</h2>
-        <p class="interest"><strong>Nutrient Management</strong><span>Integrated nutrient scheduling, fertilizer use efficiency, and sustainable crop nutrition.</span></p>
-        <p class="interest"><strong>Crop Modeling</strong><span>Simulation of crop growth, yield responses, and resource optimization under varying agro-climatic conditions.</span></p>
-        <p class="interest"><strong>Soil Fertility</strong><span>Soil health dynamics, organic matter management, and long-term productivity in field crop systems.</span></p>
+      <section aria-labelledby="h-honors">
+        <h2 id="h-honors">Honors &amp; Fellowships</h2>
+        <ul class="bullets">
+          <li><strong>ICAR Post-Graduate Scholarship (ICAR-PGS):</strong> Awarded national postgraduate fellowship by the Indian Council of Agricultural Research (ICAR) for MSc studies in Agronomy (2026).</li>
+          <li><strong>ICAR AIEEA-PG (All India Rank 50):</strong> Secured AIR 50 in the national-level ICAR All India Entrance Examination for Admission to Postgraduate Programmes in Agriculture.</li>
+        </ul>
       </section>
 
       <section aria-labelledby="h-pubs">
-        <h2 id="h-pubs">Publications &amp; Book Chapters</h2>
-        <!-- Add citations here as <article class="entry"> items once published -->
-        <p class="placeholder">In Preparation: Postgraduate research manuscripts and edited book chapters in Agronomy are currently under development. Forthcoming citations and DOIs will be indexed here upon publication.</p>
+        <h2 id="h-pubs">Research &amp; Publications</h2>
+        <div>
+          <!-- Add future publications here as <article class="entry"> items -->
+          <article class="entry">
+            <div class="date">2026</div>
+            <div>
+              <h3>Growing Media (Chapter 4)</h3>
+              <p><strong>Duhan, R.</strong>, &amp; Sharma, V. In V. Sharma (Ed.), <em>Hydroponics Made Easy: A Complete Guide to Soilless Farming</em> (pp. 10–12). LPU Publication House, Lovely Professional University, Phagwara, Punjab.</p>
+              <p class="meta">Book Chapter · ISBN: 978-81-69014-12-0</p>
+            </div>
+          </article>
+        </div>
+        <p class="placeholder">In Preparation: Postgraduate thesis research in Agronomy and forthcoming research manuscripts are currently in the formative stage and will be indexed here upon publication.</p>
       </section>
 
       <section aria-labelledby="h-edu">
@@ -215,7 +238,7 @@ footer .container { display: flex; justify-content: space-between; flex-wrap: wr
           <div>
             <h3>MSc (Agriculture) in Agronomy</h3>
             <p>Rani Lakshmi Bai Central Agricultural University (RLBCAU), Jhansi, Uttar Pradesh</p>
-            <p class="meta">Status: Pursuing</p>
+            <p class="meta">ICAR-PGS Scholar · Coursework in progress</p>
           </div>
         </article>
         <article class="entry">
@@ -244,10 +267,43 @@ footer .container { display: flex; justify-content: space-between; flex-wrap: wr
         </article>
       </section>
 
+      <section aria-labelledby="h-field">
+        <h2 id="h-field">Experiential &amp; Field Training</h2>
+        <article class="entry">
+          <div class="date">Hisar District, Haryana</div>
+          <div>
+            <h3>Rural Agricultural Work Experience (RAWE)</h3>
+            <ul class="bullets">
+              <li><strong>Industrial Attachment:</strong> Trained at <em>Shakti Vardhak Hybrid Seeds</em>, gaining exposure to commercial hybrid seed production, quality assurance, and processing workflows.</li>
+              <li><strong>Agricultural Extension Unit Attachment:</strong> Worked with <em>Block Agriculture Office-I, Hisar</em> on public extension programs, farmer advisory services, and scheme implementation.</li>
+              <li><strong>Village Attachment:</strong> Conducted field diagnostics, crop advisory, and farmer interaction at <em>Hindwan Village, Hisar</em>.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="entry">
+          <div class="date">BSc (Hons.) Agriculture</div>
+          <div>
+            <h3>Experiential Learning Programme (ELP)</h3>
+            <ul class="bullets">
+              <li><strong>Module I &mdash; Vermicompost Production and Practices:</strong> Hands-on organic waste bioconversion, bed management, earthworm culture, and nutrient-rich compost harvesting.</li>
+              <li><strong>Module II &mdash; Hydroponics System for Growing Plants:</strong> Soilless crop cultivation, nutrient solution formulation, pH/EC monitoring, and controlled-environment plant management.</li>
+            </ul>
+          </div>
+        </article>
+      </section>
+
+      <section aria-labelledby="h-certs">
+        <h2 id="h-certs">Certifications &amp; Academic Courses</h2>
+        <ul class="bullets">
+          <li><strong>IPWI Forests 2022 Global Course Study Program:</strong> Completed international coursework focusing on forest ecosystems, sustainability, and environmental management (2022).</li>
+          <li><strong>Responsive Web Design Developer Certification &mdash; freeCodeCamp:</strong> Completed approximately 300 hours of structured coursework in semantic HTML5, responsive CSS3, and web accessibility (Issued January 9, 2023).</li>
+        </ul>
+      </section>
+
       <section aria-labelledby="h-skills">
         <h2 id="h-skills">Technical &amp; Computational Skills</h2>
         <ul class="pills">
-          <li>C</li><li>Python</li><li>Kotlin</li><li>HTML5</li><li>CSS3</li><li>Linux &amp; Shell</li><li>Git / GitHub</li>
+          <li>C</li><li>Python</li><li>Kotlin</li><li>HTML5</li><li>CSS3</li><li>Arch Linux &amp; Shell</li><li>Git / GitHub</li>
         </ul>
       </section>
     </div>
@@ -259,7 +315,7 @@ footer .container { display: flex; justify-content: space-between; flex-wrap: wr
 <footer>
   <div class="container">
     <span>© 2026 Rahul</span>
-    <span>Academic Portfolio · Jhansi, India</span>
+    <span>Academic Portfolio · RLBCAU Jhansi</span>
     <a class="quiet" href="beyond.html">Beyond &amp; Activity</a>
   </div>
 </footer>
