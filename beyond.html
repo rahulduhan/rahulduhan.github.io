@@ -131,6 +131,8 @@ footer .container { display: flex; justify-content: space-between; flex-wrap: wr
   .location span { display: block; }
   .location span + span { margin: 2px 0 0; padding: 0; border: 0; }
 }
+.card-links { display: flex; flex-direction: column; gap: 6px; }
+.card code { font-family: var(--mono); font-size: 0.88em; }
 @media print {
   :root, :root[data-theme="dark"] { --bg: #fff; --surface: #f4f4f4; --border: #ccc; --text-primary: #000; --text-secondary: #444; --accent: #000; }
   .topbar, .skip { display: none; }
@@ -156,7 +158,7 @@ footer .container { display: flex; justify-content: space-between; flex-wrap: wr
     <h1>Rahul</h1>
     <p class="subtitle">MSc Scholar in Agronomy · Rani Lakshmi Bai Central Agricultural University (RLBCAU), Jhansi</p>
     <p class="location"><span>Current: Jhansi, Uttar Pradesh</span><span>Permanent: Hisar, Haryana</span></p>
-    <p class="bio">Postgraduate scholar specializing in Agronomy with academic interests in nutrient management, crop modeling, and soil fertility. Committed to evidence-based agricultural research alongside systems programming and Linux workflows.</p>
+    <p class="bio">Postgraduate scholar in Agronomy (ICAR-PGS Fellow) with foundational training in field crop systems, controlled-environment horticulture, and nutrient recycling. Aspiring agricultural scientist aiming toward doctoral research and the Agricultural Research Service (ARS) to advance sustainable agronomic management and quantitative crop production systems.</p>
     <ul class="links">
       <li><b>Email</b><a href="mailto:rahulduhan9876@gmail.com">rahulduhan9876@gmail.com</a></li>
       <li><b>LinkedIn</b><a href="https://www.linkedin.com/in/rahul-duhan/" target="_blank" rel="noopener noreferrer">rahul-duhan</a></li>
@@ -171,11 +173,14 @@ footer .container { display: flex; justify-content: space-between; flex-wrap: wr
 
     <!-- ===== BEYOND & ACTIVITY ===== -->
     <section aria-labelledby="h-linux">
-      <h2 id="h-linux">Linux Environment &amp; Dotfiles</h2>
+      <h2 id="h-linux">Arch Linux Environment &amp; Dotfiles</h2>
       <div class="card">
-        <h3>Systems &amp; configuration</h3>
-        <p>Custom Linux environment configurations, shell scripts, and systems programming practice in C and Python.</p>
-        <a class="out" href="https://github.com/rahulduhan" target="_blank" rel="noopener noreferrer">github.com/rahulduhan</a>
+        <h3>Arch Linux Dotfiles &amp; Automated Installation Script</h3>
+        <p>Maintains personal system configuration files (<code>.dotfiles</code>) tailored for Arch Linux alongside a custom automated installation script for reproducible environment bootstrapping, shell configuration, and casual systems programming in C and Python.</p>
+        <div class="card-links">
+          <a class="out" href="https://github.com/rahulduhan/.dotfiles" target="_blank" rel="noopener noreferrer">github.com/rahulduhan/.dotfiles &rarr;</a>
+          <a class="out" href="https://github.com/rahulduhan" target="_blank" rel="noopener noreferrer">View Full GitHub Profile &rarr;</a>
+        </div>
       </div>
     </section>
 
@@ -186,18 +191,18 @@ footer .container { display: flex; justify-content: space-between; flex-wrap: wr
         <!-- Trakt.tv card. To add a live widget, fill #trakt-widget using the Trakt API
              (https://api.trakt.tv/users/rahulduhan/history) with your client ID. -->
         <div class="card">
-          <h3>Trakt.tv</h3>
-          <p>Watch history, films, series, and ratings.</p>
-          <a class="out" href="https://trakt.tv/users/rahulduhan" target="_blank" rel="noopener noreferrer">trakt.tv/users/rahulduhan</a>
+          <h3>Trakt.tv &middot; Watch History</h3>
+          <p>Complete log of watched films, television series, ratings, and upcoming watchlists tracked via Trakt.</p>
+          <a class="out" href="https://trakt.tv/users/rahulduhan" target="_blank" rel="noopener noreferrer">trakt.tv/users/rahulduhan &rarr;</a>
           <div class="widget-slot" id="trakt-widget"></div>
         </div>
 
         <!-- Last.fm card. To add a live widget, fill #lastfm-widget using the Last.fm API
              (method=user.getrecenttracks&user=RahulDuhan) with your API key. -->
         <div class="card">
-          <h3>Last.fm</h3>
-          <p>Music scrobbling history and top artists.</p>
-          <a class="out" href="https://www.last.fm/user/RahulDuhan" target="_blank" rel="noopener noreferrer">last.fm/user/RahulDuhan</a>
+          <h3>Last.fm &middot; Music Scrobbles</h3>
+          <p>Listening history, top artists, and music scrobbling statistics archived on Last.fm.</p>
+          <a class="out" href="https://www.last.fm/user/RahulDuhan" target="_blank" rel="noopener noreferrer">last.fm/user/RahulDuhan &rarr;</a>
           <div class="widget-slot" id="lastfm-widget"></div>
         </div>
 
@@ -210,7 +215,7 @@ footer .container { display: flex; justify-content: space-between; flex-wrap: wr
 <footer>
   <div class="container">
     <span>© 2026 Rahul</span>
-    <span>Academic Portfolio · Jhansi, India</span>
+    <span>Academic Portfolio · RLBCAU Jhansi</span>
   </div>
 </footer>
 
