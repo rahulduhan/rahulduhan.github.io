@@ -1,38 +1,513 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <link rel="stylesheet" type="text/css" href="style.css">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rahuls's webpages</title>
-    <meta name="description" content="This is the personal website of Rahul Duhan">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rahul | MSc Scholar in Agronomy</title>
+  <meta name="description" content="Academic portfolio and curriculum vitae of Rahul, MSc Scholar in Agronomy at Rani Lakshmi Bai Central Agricultural University (RLBCAU), Jhansi." />
+  <style>
+    :root {
+      --bg: #111214;
+      --surface: #181a1d;
+      --border: #282b30;
+      --text-primary: #eceef2;
+      --text-secondary: #9ca3af;
+      --text-muted: #6b7280;
+      --accent: #60a5fa;
+      --accent-subtle: rgba(96, 165, 250, 0.12);
+      --tag-bg: #1f2227;
+    }
+
+    [data-theme="light"] {
+      --bg: #fafafa;
+      --surface: #ffffff;
+      --border: #e5e7eb;
+      --text-primary: #111827;
+      --text-secondary: #4b5563;
+      --text-muted: #6b7280;
+      --accent: #1d4ed8;
+      --accent-subtle: rgba(29, 78, 216, 0.08);
+      --tag-bg: #f3f4f6;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      line-height: 1.65;
+      font-size: 15.5px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+      padding: 2.5rem 1.25rem 4rem;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    /* Top Bar */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1rem;
+      margin-bottom: 2.25rem;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      padding: 0.25rem 0;
+      position: relative;
+      font-family: inherit;
+    }
+
+    .nav-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .nav-btn.active {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .nav-btn.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1.05rem;
+      height: 2px;
+      background-color: var(--accent);
+    }
+
+    .theme-toggle {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      font-family: inherit;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .theme-toggle:hover {
+      color: var(--text-primary);
+      border-color: var(--text-muted);
+    }
+
+    /* Header */
+    header {
+      margin-bottom: 2.5rem;
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.2rem;
+    }
+
+    .subtitle {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.4rem;
+    }
+
+    .location-meta {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .bio {
+      color: var(--text-secondary);
+      margin-bottom: 1.25rem;
+      max-width: 68ch;
+    }
+
+    .links-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem 1.25rem;
+      font-size: 0.9rem;
+    }
+
+    .links-row a {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.15s;
+    }
+
+    .links-row a:hover {
+      border-bottom-color: var(--accent);
+    }
+
+    /* Sections */
+    section {
+      margin-bottom: 2.5rem;
+    }
+
+    h2 {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.45rem;
+      margin-bottom: 1.25rem;
+      font-weight: 600;
+    }
+
+    /* Timeline / Education Items */
+    .entry {
+      margin-bottom: 1.35rem;
+    }
+
+    .entry:last-child {
+      margin-bottom: 0;
+    }
+
+    .entry-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .entry-title {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .entry-date {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .entry-sub {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    .entry-detail {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-top: 0.15rem;
+    }
+
+    /* Lists & Pills */
+    .bullet-list {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .bullet-list li {
+      position: relative;
+      padding-left: 1.15rem;
+      margin-bottom: 0.5rem;
+      color: var(--text-secondary);
+    }
+
+    .bullet-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+    }
+
+    .tag-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+
+    .tag {
+      background-color: var(--tag-bg);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      padding: 0.25rem 0.65rem;
+      border-radius: 5px;
+      font-size: 0.85rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .placeholder-box {
+      background-color: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 6px;
+      padding: 1rem 1.15rem;
+      color: var(--text-secondary);
+      font-size: 0.93rem;
+    }
+
+    /* Cards for Activity Tab */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1rem;
+    }
+
+    .card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card h3 {
+      font-size: 1rem;
+      margin-bottom: 0.35rem;
+      color: var(--text-primary);
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.9rem;
+    }
+
+    .card a {
+      font-size: 0.88rem;
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .card a:hover {
+      text-decoration: underline;
+    }
+
+    /* Tab visibility */
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    footer {
+      margin-top: 3.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+  </style>
 </head>
 <body>
-<header>
-<div class="navbar">
-  <a href="#">Home</a>
-  <a href="#projects">Projects</a>
-  <a href="#software">Software I Use</a>
-  <a href="pages/about.html">About Me</a>
-  <div class="dropdown">
-    <button class="dropbtn">
-      Dropdown
-    </button>
-    <div class="dropdown-content">
-      <a href="https://github.com/rahulduhan" target="_blank" rel="noopener noreferrer">Github</a>
-      <a href="https://trakt.tv/users/rahulduhan" target="_blank" rel="noopener noreferrer">Trakt</a>
-      <a href="https://last.fm/user/xdrd" target="_blank" rel="noopener noreferrer">Lastfm</a>
-    </div>
+  <div class="container">
+    <!-- Navigation & Theme Toggle -->
+    <nav class="top-bar" aria-label="Primary Navigation">
+      <div class="nav-tabs">
+        <button class="nav-btn active" onclick="switchTab('academic', this)">Curriculum Vitae</button>
+        <button class="nav-btn" onclick="switchTab('beyond', this)">Beyond &amp; Activity</button>
+      </div>
+      <button class="theme-toggle" id="themeBtn" onclick="toggleTheme()">Light Mode</button>
+    </nav>
+
+    <!-- Header (Persistent across tabs) -->
+    <header>
+      <h1>Rahul</h1>
+      <div class="subtitle">MSc Scholar in Agronomy &middot; Rani Lakshmi Bai Central Agricultural University (RLBCAU), Jhansi</div>
+      <div class="location-meta">Current: Jhansi, Uttar Pradesh &nbsp;|&nbsp; Permanent: Hisar, Haryana</div>
+      <p class="bio">
+        Postgraduate scholar specializing in Agronomy with academic interests in nutrient management, crop modeling, and soil fertility. Committed to evidence-based agricultural research alongside systems programming and Linux workflows.
+      </p>
+      <div class="links-row">
+        <a href="mailto:rahulduhan9876@gmail.com">rahulduhan9876@gmail.com</a>
+        <a href="https://www.linkedin.com/in/rahul-duhan/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://orcid.org/0009-0005-5800-6776" target="_blank" rel="noopener">ORCID</a>
+        <a href="https://github.com/rahulduhan" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </header>
+
+    <!-- TAB 1: FORMAL ACADEMIC CV -->
+    <main id="academic" class="tab-content active">
+      <!-- Research Interests -->
+      <section>
+        <h2>Research Interests</h2>
+        <ul class="bullet-list">
+          <li><strong>Nutrient Management:</strong> Integrated nutrient scheduling, fertilizer use efficiency, and sustainable crop nutrition.</li>
+          <li><strong>Crop Modeling:</strong> Simulation of crop growth, yield responses, and resource optimization under varying agro-climatic conditions.</li>
+          <li><strong>Soil Fertility:</strong> Soil health dynamics, organic matter management, and long-term productivity in field crop systems.</li>
+        </ul>
+      </section>
+
+      <!-- Publications & Book Chapters -->
+      <section>
+        <h2>Publications &amp; Book Chapters</h2>
+        <div class="placeholder-box">
+          <strong>In Preparation:</strong> Postgraduate research manuscripts and edited book chapters in Agronomy are currently under development. Forthcoming citations and DOIs will be indexed here upon publication.
+        </div>
+      </section>
+
+      <!-- Education -->
+      <section>
+        <h2>Education</h2>
+
+        <div class="entry">
+          <div class="entry-header">
+            <span class="entry-title">MSc (Agriculture) in Agronomy</span>
+            <span class="entry-date">2026 – Present</span>
+          </div>
+          <div class="entry-sub">Rani Lakshmi Bai Central Agricultural University (RLBCAU), Jhansi, Uttar Pradesh</div>
+          <div class="entry-detail">Status: Pursuing</div>
+        </div>
+
+        <div class="entry">
+          <div class="entry-header">
+            <span class="entry-title">BSc (Hons.) Agriculture</span>
+            <span class="entry-date">2022 – 2026</span>
+          </div>
+          <div class="entry-sub">Lovely Professional University, Punjab</div>
+          <div class="entry-detail">Grade: 8.2 CGPA (82%)</div>
+        </div>
+
+        <div class="entry">
+          <div class="entry-header">
+            <span class="entry-title">Senior Secondary (Class XII &middot; Medical Stream)</span>
+            <span class="entry-date">2022</span>
+          </div>
+          <div class="entry-sub">Saint Nischal School, Hisar, Haryana (CBSE)</div>
+          <div class="entry-detail">Aggregate: 86.4%</div>
+        </div>
+
+        <div class="entry">
+          <div class="entry-header">
+            <span class="entry-title">Secondary School (Class X)</span>
+            <span class="entry-date">2019</span>
+          </div>
+          <div class="entry-sub">Holy Angel School (CBSE)</div>
+          <div class="entry-detail">Aggregate: 91%</div>
+        </div>
+      </section>
+
+      <!-- Technical Skills -->
+      <section>
+        <h2>Technical &amp; Computational Skills</h2>
+        <div class="tag-group">
+          <span class="tag">C</span>
+          <span class="tag">Python</span>
+          <span class="tag">Kotlin</span>
+          <span class="tag">HTML5</span>
+          <span class="tag">CSS3</span>
+          <span class="tag">Linux &amp; Shell</span>
+          <span class="tag">Git / GitHub</span>
+        </div>
+      </section>
+    </main>
+
+    <!-- TAB 2: BEYOND & ACTIVITY (Personal Interests Separated) -->
+    <main id="beyond" class="tab-content">
+      <section>
+        <h2>Linux Environment &amp; Dotfiles</h2>
+        <div class="card">
+          <div>
+            <h3>System Configuration &amp; Dotfiles</h3>
+            <p>
+              Custom Linux environment configurations, shell scripts, and workflow optimizations maintained on GitHub alongside systems programming practice in C and Python.
+            </p>
+          </div>
+          <a href="https://github.com/rahulduhan" target="_blank" rel="noopener">View Repositories &amp; Dotfiles on GitHub &rarr;</a>
+        </div>
+      </section>
+
+      <section>
+        <h2>Media &amp; Scrobbling Logs</h2>
+        <div class="card-grid">
+          <div class="card">
+            <div>
+              <h3>Trakt.tv &middot; Watch History</h3>
+              <p>
+                Complete log of watched films, television series, ratings, and upcoming watchlists tracked via Trakt.
+              </p>
+            </div>
+            <a href="https://trakt.tv/users/rahulduhan" target="_blank" rel="noopener">trakt.tv/users/rahulduhan &rarr;</a>
+          </div>
+
+          <div class="card">
+            <div>
+              <h3>Last.fm &middot; Music Scrobbles</h3>
+              <p>
+                Real-time listening history, top artists, and scrobbling statistics archived on Last.fm.
+              </p>
+            </div>
+            <a href="https://www.last.fm/user/RahulDuhan" target="_blank" rel="noopener">last.fm/user/RahulDuhan &rarr;</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>&copy; 2026 Rahul</span>
+      <span>Academic Portfolio &middot; Jhansi, India</span>
+    </footer>
   </div>
-  </div>
-</div> 
-  <div class="avatar" id="home">
-    <img src="profile.jpg" alt="my picture">
-</div>
-<div class="intro-text">
-  <h2 class="hi">Hi, I'm Rahul Duhan</h2>
-</div>
-</header>
+
+  <script>
+    function switchTab(tabId, btn) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      const btn = document.getElementById('themeBtn');
+      const isDark = html.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        html.setAttribute('data-theme', 'light');
+        btn.textContent = 'Dark Mode';
+        localStorage.setItem('theme', 'light');
+      } else {
+        html.setAttribute('data-theme', 'dark');
+        btn.textContent = 'Light Mode';
+        localStorage.setItem('theme', 'dark');
+      }
+    }
+
+    // Load saved theme if user toggled previously
+    (function initTheme() {
+      const saved = localStorage.getItem('theme');
+      if (saved === 'light') {
+        document.documentElement.setAttribute('data-theme', 'light');
+        document.getElementById('themeBtn').textContent = 'Dark Mode';
+      }
+    })();
+  </script>
 </body>
 </html>
